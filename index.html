@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSD 404 — Algorithm Visualizers</title>
+<style>
+:root{
+  --bg:#0b1520;--surface:#112030;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.13);
+  --text:#ddeeff;--muted:#6a9ab8;--faint:#3a6080;
+  --accent:#38d9c0;--accent2:#ffc94d;--accent4:#7eb8ff;--ok:#5de89a;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;
+  display:grid;grid-template-rows:auto 1fr auto}
+header{background:var(--surface);border-bottom:1px solid var(--border2);
+  padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hdr-title{font-size:16px;font-weight:700}
+.hdr-title span{color:var(--accent)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:11px;padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)}
+.chip.hi{background:rgba(56,217,192,.1);border-color:rgba(56,217,192,.25);color:var(--accent)}
+main{padding:40px 28px;max-width:960px;margin:0 auto;width:100%}
+h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.sub{font-size:14px;color:var(--muted);margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{display:block;text-decoration:none;padding:22px 20px;border-radius:var(--r);
+  border:2px solid var(--border);background:rgba(255,255,255,.025);
+  transition:all .18s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.card:hover::before{opacity:1}
+.card-icon{font-size:28px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:5px}
+.card-sub{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);
+  font-family:var(--mono)}
+.card-arrow{position:absolute;top:18px;right:18px;font-size:16px;color:var(--muted);transition:all .18s}
+.card:hover .card-arrow{color:var(--c);transform:translateX(3px)}
+.clo{position:absolute;top:18px;left:20px;font-size:10px;font-weight:700;
+  font-family:var(--mono);color:var(--c);opacity:.7}
+
+/* per-card colors */
+.c1{--c:#ffc94d} .c1::before{background:radial-gradient(circle at 0 100%,rgba(255,201,77,.06),transparent 60%)}
+.c2{--c:#7eb8ff} .c2::before{background:radial-gradient(circle at 0 100%,rgba(126,184,255,.06),transparent 60%)}
+.c3{--c:#38d9c0} .c3::before{background:radial-gradient(circle at 0 100%,rgba(56,217,192,.06),transparent 60%)}
+.c4{--c:#5de89a} .c4::before{background:radial-gradient(circle at 0 100%,rgba(93,232,154,.06),transparent 60%)}
+
+footer{text-align:center;font-size:11px;color:var(--faint);padding:14px;border-top:1px solid var(--border)}
+@media(max-width:480px){main{padding:24px 16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-title"><span>BSD 404</span> · Algorithms II — Visualizer Suite</div>
+  <div class="chips">
+    <span class="chip hi">Final Project</span>
+    <span class="chip">Houssein Ahmed</span>
+    <span class="chip">CLRS</span>
+  </div>
+</header>
+<main>
+  <h1>Algorithm Visualizers</h1>
+  <p class="sub">Interactive step-by-step animations for four core algorithms from BSD 404 · Algorithms II.</p>
+  <div class="grid">
+
+    <a href="kmp.html" class="card c1">
+      <span class="clo">CLO-4</span>
+      <div style="margin-top:14px"></div>
+      <div class="card-icon">🔍</div>
+      <div class="card-title">KMP String Matching</div>
+      <div class="card-sub">Failure function + linear-time text search with no backtracking. O(n + m).</div>
+      <div class="card-tags">
+        <span class="tag">CLRS Ch. 32</span>
+        <span class="tag">O(n+m)</span>
+        <span class="tag">Failure fn</span>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="rsa.html" class="card c2">
+      <span class="clo">CLO-3</span>
+      <div style="margin-top:14px"></div>
+      <div class="card-icon">🔐</div>
+      <div class="card-title">RSA Cryptography</div>
+      <div class="card-sub">Key generation, Extended Euclidean Algorithm, and square-and-multiply encryption/decryption.</div>
+      <div class="card-tags">
+        <span class="tag">CLRS Ch. 31</span>
+        <span class="tag">EEA</span>
+        <span class="tag">Sq-and-Multiply</span>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="strassen.html" class="card c3">
+      <span class="clo">CLO-2</span>
+      <div style="margin-top:14px"></div>
+      <div class="card-icon">🧮</div>
+      <div class="card-title">Strassen's Matrix Mult.</div>
+      <div class="card-sub">7 products instead of 8 — beating O(n³) with divide-and-conquer. O(n^2.807).</div>
+      <div class="card-tags">
+        <span class="tag">CLRS Ch. 4.2</span>
+        <span class="tag">O(n^2.807)</span>
+        <span class="tag">D&C</span>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="vertex-cover.html" class="card c4">
+      <span class="clo">CLO-5</span>
+      <div style="margin-top:14px"></div>
+      <div class="card-icon">🕸️</div>
+      <div class="card-title">2-Approx Vertex Cover</div>
+      <div class="card-sub">Greedy matching gives a provably ≤ 2×OPT cover in polynomial time.</div>
+      <div class="card-tags">
+        <span class="tag">CLRS Ch. 35.1</span>
+        <span class="tag">NP-hard</span>
+        <span class="tag">2-approx</span>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+  </div>
+</main>
+<footer>BSD 404 · Algorithms II · HTML5 · CSS3 · Vanilla JS · SVG — no external libraries</footer>
+</body>
+</html>
